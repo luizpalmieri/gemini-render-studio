@@ -48,7 +48,7 @@ if (-not $SkipVideo) {
     $vPip = Join-Path $videoVenv "Scripts\pip.exe"
     & $vPip install --upgrade pip
     & $vPip install torch==2.7.0 torchvision==0.22.0 --index-url https://download.pytorch.org/whl/cu128
-    & $vPip install "diffusers>=0.35.0" "transformers>=4.49.0" accelerate sentencepiece protobuf ftfy pillow imageio imageio-ffmpeg huggingface_hub safetensors
+    & $vPip install "diffusers>=0.35.0" "transformers>=4.49.0" accelerate sentencepiece protobuf ftfy pillow imageio imageio-ffmpeg huggingface_hub safetensors spandrel
 }
 
 # 3. Local Image-to-3D venv (Hunyuan3D-2 + prebuilt custom_rasterizer + pure-Python mesh_processor)

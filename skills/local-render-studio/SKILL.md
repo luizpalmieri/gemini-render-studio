@@ -52,19 +52,32 @@ Run inside the isolated video venv (`D:\ai-render-studio\.venv-video\Scripts\pyt
 
 ```powershell
 D:\ai-render-studio\.venv-video\Scripts\python.exe scripts/generate_video_i2v.py `
-  --image <hero_frame.png> `
-  --prompt "<detailed 3-beat action & camera prompt>" `
+  --image <sharp_hero_frame.png> `
+  --prompt "<focused 2-3 beat physical action & camera prompt>" `
   --output <raw_action.mp4> `
+  --frames-out-dir <raw_frames_dir> `
   --engine wan22 `
-  --width 704 --height 704 --frames 121 --fps 24 --steps 40 --offload model
+  --width 896 --height 896 --frames 97 --fps 24 --steps 45 --offload model
 ```
 
-**VRAM Guidance (Windows + CUDA):**
-- **16 GB VRAM (RTX 4080 / 4080 SUPER / 4060 Ti 16GB):** Use `--engine wan22 --offload model` (or `--offload group` if VRAM spikes above 15 GB). Resolution `704x704` or `1280x704` (must be divisible by 32).
-- **8–12 GB VRAM:** Use `--engine wan22 --offload sequential --width 512 --height 512` or `--engine ltx --width 512 --height 512` for rapid iteration.
-- **Prompt Craft:** Describe continuous physical action chronologically (subject motion, facial expression changes, secondary physics like curling smoke or swaying hair, and camera motion). Avoid static words like "pose" or "statue".
+**Quality & VRAM Rules (Windows + CUDA):**
+- **Never feed a blurry/low-res keyframe or lossy intermediate MP4.** `generate_video_i2v.py` writes lossless PNGs (`--frames-out-dir`) and encodes previews at NVENC CQ 14 (avoiding `export_to_video`'s low-bitrate default). Always start from a razor-sharp studio hero frame (remastered via `image-generator` or DoF-free Blender still).
+- **16 GB VRAM (RTX 4080 / 4080 SUPER / 4060 Ti 16GB):** Use `--engine wan22 --width 896 --height 896 --frames 97 --offload model` (or `--offload group` if VRAM spikes).
+- **8–12 GB VRAM:** Use `--engine wan22 --offload sequential --width 640 --height 640` or `--engine ltx`.
+- **Prompt Craft:** Keep choreography focused on 2–3 smooth, physically coherent beats so props/hands stay on-model with zero morphing. Avoid stuffing too many rapid transitions into one 4–5s clip.
 
-Always inspect the automatically exported `<stem>_contact_sheet.png` via `read_file` before compositing. If motion is weak or morphs, refine the prompt or seed and re-run.
+Always inspect `<stem>_contact_sheet.png` via `read_file` before upscaling.
+
+### Neural 2x Super-Resolution (Recommended before Final Encode)
+
+Eliminate diffusion softness by running `RealESRGAN_x2plus` (via `spandrel`) on the lossless PNG sequence before compositing:
+
+```powershell
+D:\ai-render-studio\.venv-video\Scripts\python.exe scripts/upscale_frames.py `
+  --in-dir <raw_frames_dir> `
+  --out-dir <upscaled_frames_dir> `
+  --model x2plus --target-size 1080
+```
 
 ---
 
@@ -96,12 +109,13 @@ Deliver both a clean 1080p master and a kinetic-captioned MP4 using hardware NVE
 
 ```powershell
 D:\ai-render-studio\.venv-video\Scripts\python.exe scripts/compose_video.py `
-  --video <raw_action.mp4> `
+  --frames-dir <upscaled_frames_dir> `
+  --fps 24 `
   --out-dir <final_dir> `
   --name <output_stem> `
   --width 1080 --height 1080 `
   --top-text "TOP CAPTION" --top-start 0.25 `
-  --bottom-text "BOTTOM CAPTION" --bottom-start 3.0 `
+  --bottom-text "BOTTOM CAPTION" --bottom-start 2.4 `
   --caption-style punch
 ```
 

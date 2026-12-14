@@ -1,7 +1,7 @@
 {
   "name": "gemini-render-studio",
   "displayName": "Gemini Render Studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-API-key local GPU rendering studio for Gemini: choreograph character action, generate 3D models (Hunyuan3D-2), animate with local AI video (Wan 2.2 / LTX-Video) or Blender Cycles OptiX, and composite kinetic captions via FFmpeg NVENC.",
   "logo": "assets/logo.svg",
   "author": {

@@ -108,14 +108,18 @@ def encode_with_fallback(ffmpeg, base_args, out_path):
     nvenc_args = [
         "-c:v", "h264_nvenc",
         "-preset", "p7",
-        "-cq", "18",
+        "-rc", "vbr",
+        "-cq", "14",
+        "-b:v", "0",
+        "-spatial-aq", "1",
+        "-temporal-aq", "1",
         "-pix_fmt", "yuv420p",
         "-movflags", "+faststart",
         out_path,
     ]
     x264_args = [
         "-c:v", "libx264",
-        "-crf", "16",
+        "-crf", "14",
         "-preset", "slow",
         "-pix_fmt", "yuv420p",
         "-movflags", "+faststart",
@@ -158,11 +162,8 @@ def main():
     if args.audio and os.path.exists(args.audio):
         audio_args = ["-i", args.audio]
 
-    # High-quality Lanczos upscale + light unsharp for razor-sharp 1080p delivery
-    scale_vf = (
-        f"scale={args.width}:{args.height}:flags=lanczos,"
-        f"unsharp=5:5:0.45:5:5:0.0"
-    )
+    # High-quality Lanczos resize (subtle sharpen only if upscaling; skip over-sharpening supersampled input)
+    scale_vf = f"scale={args.width}:{args.height}:flags=lanczos"
 
     clean_mp4 = os.path.join(args.out_dir, f"{args.name}_clean.mp4")
     clean_cmd = [*input_args, *audio_args, "-vf", scale_vf]

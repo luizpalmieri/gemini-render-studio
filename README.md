@@ -30,7 +30,7 @@ User Prompt / Image
 - **Zero API Keys in Scripts:** All local generation and rendering run on open-weights models and local tools on your hardware.
 - **Action-First Directing:** Ships with rules and skills that pitch concrete multi-beat action choreography instead of defaulting to static turntables.
 - **Dual Local GPU Engines:**
-  - **AI Image-to-Video (`scripts/generate_video_i2v.py`):** Runs `Wan-AI/Wan2.2-TI2V-5B-Diffusers` (Apache 2.0) or `Lightricks/LTX-Video-0.9.5` on consumer 12–16 GB NVIDIA GPUs with automatic CPU/group offloading and QA contact sheet exports.
+  - **AI Image-to-Video (`scripts/generate_video_i2v.py` + `scripts/upscale_frames.py`):** Runs `Wan-AI/Wan2.2-TI2V-5B-Diffusers` (Apache 2.0) or `Lightricks/LTX-Video-0.9.5` on consumer 12–16 GB NVIDIA GPUs, exports **lossless PNG frames** (no lossy intermediate compression), and optionally runs GPU **RealESRGAN 2× neural super-resolution** (`spandrel`) before final encoding.
   - **Image-to-3D + Blender (`scripts/generate_3d.py`, `scripts/render_blender_action.py`):** Runs `Tencent-Hunyuan/Hunyuan3D-2` on Windows without Visual Studio C++ Build Tools (via our pure-NumPy/SciPy `scripts/mesh_processor.py` drop-in) and renders in Blender Cycles OptiX/CUDA.
 - **Kinetic Compositor (`scripts/compose_video.py`):** Hardware-accelerated `h264_nvenc` encoding (with `libx264` fallback), 1080p Lanczos upscaling, timed punch-in captions with outer glow, and optional audio muxing.
 
@@ -79,7 +79,8 @@ gemini-render-studio/
 │   └── SKILL.md                       # Multi-engine production runbook
 └── scripts/
     ├── setup_studio.ps1               # Windows GPU studio bootstrapper
-    ├── generate_video_i2v.py          # Wan 2.2 / LTX-Video local I2V engine
+    ├── generate_video_i2v.py          # Wan 2.2 / LTX-Video local I2V engine (lossless PNG handoff)
+    ├── upscale_frames.py              # GPU RealESRGAN 2x neural super-resolution (spandrel)
     ├── generate_3d.py                 # Hunyuan3D-2 local Image-to-3D engine
     ├── mesh_processor.py              # Pure-NumPy/SciPy replacement for C++ mesh_processor
     ├── render_blender_action.py       # Blender Cycles OptiX action & turntable renderer
