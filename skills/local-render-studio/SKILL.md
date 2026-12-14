@@ -52,7 +52,8 @@ Run inside the isolated video venv (`D:\ai-render-studio\.venv-video\Scripts\pyt
 
 ```powershell
 D:\ai-render-studio\.venv-video\Scripts\python.exe scripts/generate_video_i2v.py `
-  --image <sharp_hero_frame.png> `
+  --image <sharp_start_frame.png> `
+  --last-image <matching_end_frame.png> `
   --prompt "<focused 2-3 beat physical action & camera prompt>" `
   --output <raw_action.mp4> `
   --frames-out-dir <raw_frames_dir> `
@@ -60,13 +61,14 @@ D:\ai-render-studio\.venv-video\Scripts\python.exe scripts/generate_video_i2v.py
   --width 896 --height 896 --frames 97 --fps 24 --steps 45 --offload model
 ```
 
-**Quality & VRAM Rules (Windows + CUDA):**
-- **Never feed a blurry/low-res keyframe or lossy intermediate MP4.** `generate_video_i2v.py` writes lossless PNGs (`--frames-out-dir`) and encodes previews at NVENC CQ 14 (avoiding `export_to_video`'s low-bitrate default). Always start from a razor-sharp studio hero frame (remastered via `image-generator` or DoF-free Blender still).
+**Quality, Anti-Drift & VRAM Rules (Windows + CUDA):**
+- **Prevent Prop Hallucination (`--last-image` FLF2V):** Single-frame I2V loses object permanence on thin props (cigarettes, fingers, tools) near the end of a clip, especially when a white prop crosses a white hand. Generate a matching **end-frame anchor** via `image-generator` (same framing/lighting/pedestal, prop intact against a contrasting dark background) and pass `--last-image`. Both `wan22` (dual-anchor latent timestep masking) and `ltx` (`LTXConditionPipeline`) pin frame 0 and the final frame to stop drift.
+- **Never feed a blurry/low-res keyframe or lossy intermediate MP4.** `generate_video_i2v.py` writes lossless PNGs (`--frames-out-dir`) and encodes previews at NVENC CQ 14 (avoiding `export_to_video`'s low-bitrate default). Always start from a razor-sharp studio hero frame.
 - **16 GB VRAM (RTX 4080 / 4080 SUPER / 4060 Ti 16GB):** Use `--engine wan22 --width 896 --height 896 --frames 97 --offload model` (or `--offload group` if VRAM spikes).
 - **8–12 GB VRAM:** Use `--engine wan22 --offload sequential --width 640 --height 640` or `--engine ltx`.
-- **Prompt Craft:** Keep choreography focused on 2–3 smooth, physically coherent beats so props/hands stay on-model with zero morphing. Avoid stuffing too many rapid transitions into one 4–5s clip.
+- **Prompt Craft:** Keep choreography focused on 2–3 smooth, physically coherent beats bridging start -> end frames.
 
-Always inspect `<stem>_contact_sheet.png` via `read_file` before upscaling.
+Always inspect `<stem>_contact_sheet.png` **and the final frame (`frame_0097.png`)** via `read_file` before upscaling to confirm zero prop drift.
 
 ### Neural 2x Super-Resolution (Recommended before Final Encode)
 
