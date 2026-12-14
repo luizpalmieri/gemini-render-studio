@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+    <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <!-- Square icon with ~10% transparent outer margin -->
+  <rect x="26" y="26" width="204" height="204" rx="44" fill="url(#bg)" stroke="#34D399" stroke-width="6"/>
+  <!-- Isometric 3D cube -->
+  <polygon points="128,62 184,94 128,126 72,94" fill="url(#cubeTop)"/>
+  <polygon points="72,94 128,126 128,190 72,158" fill="url(#cubeLeft)"/>
+  <polygon points="184,94 128,126 128,190 184,158" fill="url(#cubeRight)"/>
+  <!-- Play triangle / action spark inside -->
+  <polygon points="116,108 152,128 116,148" fill="#F8FAFC"/>
+  <!-- Top-right Gemini-style 4-point star accent -->
+  <path d="M188 54 L193 67 L206 72 L193 77 L188 90 L183 77 L170 72 L183 67 Z" fill="#FDE047"/>
+</svg>

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.venv-video/
+models/
+renders/
+*.glb
+*.mp4
+*.png
+*.jpg
+!assets/logo.svg
+.DS_Store
+Thumbs.db

@@ -1,0 +1,21 @@
+{
+  "name": "gemini-render-studio",
+  "displayName": "Gemini Render Studio",
+  "version": "1.0.0",
+  "description": "Zero-API-key local GPU rendering studio for Gemini: choreograph character action, generate 3D models (Hunyuan3D-2), animate with local AI video (Wan 2.2 / LTX-Video) or Blender Cycles OptiX, and composite kinetic captions via FFmpeg NVENC.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Luiz Palmieri",
+    "url": "https://github.com/luizpalmieri"
+  },
+  "homepage": "https://github.com/luizpalmieri/gemini-render-studio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luizpalmieri/gemini-render-studio"
+  },
+  "suggestedPrompts": [
+    "Turn this image into a high-quality animated 3D action video using my local GPU",
+    "Propose a 3-beat action storyboard for this character and render it locally with AI Image-to-Video",
+    "Convert this concept art into a textured .glb 3D model and render multi-shot studio previews in Blender"
+  ]
+}
